@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>嘉世消化·胃肠镜精查 美团运营方案（可执行终版）</title>
+<style>
+:root{
+  --bg:#0f1117;--card:#1a1d27;--card2:#20232f;
+  --border:rgba(255,255,255,.07);
+  --text:#f0f2f8;--muted:#8a90a8;
+  --green:#00e5a0;--purple:#7c6ef5;--orange:#f5a623;--red:#ef4444;--blue:#3b82f6;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;line-height:1.7}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a0d14 0%,#14103a 50%,#0a0d14 100%);padding:56px 32px 48px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(0,229,160,.12),transparent);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);color:var(--green);font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 14px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.2;background:linear-gradient(90deg,#fff 20%,var(--green) 60%,#00b37e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.hero-sub{color:var(--muted);font-size:14px;max-width:580px;margin:0 auto 28px}
+.hero-kpi{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.kpi-item{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:12px 20px;text-align:center}
+.kpi-item b{display:block;font-size:22px;font-weight:900;color:var(--green);line-height:1.2}
+.kpi-item span{font-size:11px;color:var(--muted)}
+
+/* LAYOUT */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+/* SECTION */
+.sec{margin-top:52px}
+.sec-hd{margin-bottom:24px}
+.sec-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 10px;border-radius:6px;margin-bottom:8px}
+.tg-green{background:rgba(0,229,160,.12);color:var(--green)}
+.tg-purple{background:rgba(124,110,245,.15);color:#a78bfa}
+.tg-orange{background:rgba(245,166,35,.12);color:var(--orange)}
+.tg-red{background:rgba(239,68,68,.12);color:#f87171}
+.tg-blue{background:rgba(59,130,246,.12);color:#60a5fa}
+.sec-hd h2{font-size:clamp(18px,2.8vw,26px);font-weight:800}
+.sec-hd h2 em{font-style:normal;color:var(--green)}
+.sec-hd p{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+
+/* CHECKLIST */
+.checklist{list-style:none;display:grid;gap:10px;margin-top:12px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:10px 14px;background:rgba(255,255,255,.03);border-radius:10px;border-left:3px solid}
+.checklist li .ck-icon{width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.checklist li b{display:block;font-size:13px;color:var(--text);margin-bottom:2px}
+.checklist li span{color:var(--muted);font-size:12px;line-height:1.5}
+.cl-green{border-color:var(--green)} .cl-green .ck-icon{background:rgba(0,229,160,.15);color:var(--green)}
+.cl-purple{border-color:#a78bfa} .cl-purple .ck-icon{background:rgba(124,110,245,.15);color:#a78bfa}
+.cl-orange{border-color:var(--orange)} .cl-orange .ck-icon{background:rgba(245,166,35,.15);color:var(--orange)}
+.cl-blue{border-color:#60a5fa} .cl-blue .ck-icon{background:rgba(59,130,246,.15);color:#60a5fa}
+.cl-red{border-color:#f87171} .cl-red .ck-icon{background:rgba(239,68,68,.15);color:#f87171}
+
+/* PACKAGE CARDS */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.pkg{border-radius:16px;padding:20px 18px;border:1px solid var(--border);position:relative;overflow:hidden}
+.pkg-badge{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px}
+.pkg-price{font-size:26px;font-weight:900;line-height:1;margin:10px 0 4px}
+.pkg-name{font-size:14px;font-weight:700;margin-bottom:8px}
+.pkg-items{font-size:12px;color:var(--muted);line-height:1.7}
+.pkg-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;margin-top:8px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px;margin-top:16px}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid}
+.tl-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tl-day{font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+.tl-title{font-size:14px;font-weight:700}
+.tl-body{font-size:12px;color:var(--muted);line-height:1.6;padding-left:2px}
+.tl-body li{margin-bottom:3px;list-style:none;padding-left:12px;position:relative}
+.tl-body li::before{content:'›';position:absolute;left:0;color:var(--green)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:rgba(255,255,255,.04);padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+
+/* MONTHLY CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+.cal-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.cal-head{padding:14px 18px 12px;display:flex;align-items:center;gap:12px}
+.cal-month{font-size:22px;font-weight:900;color:#fff;min-width:40px}
+.cal-info .cal-name{font-size:13px;font-weight:800;color:rgba(255,255,255,.9)}
+.cal-info .cal-theme{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+.cal-body{padding:14px 16px 16px}
+.cal-item{margin-bottom:12px;font-size:13px}
+.cal-item:last-child{margin-bottom:0}
+.cal-item-title{font-weight:700;color:var(--text);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.cal-item-title .ctag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px}
+.cal-item-desc{font-size:12px;color:var(--muted);line-height:1.55;padding-left:2px}
+.cal-price{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;margin-top:4px}
+.cal-kpi{font-size:11px;color:var(--muted);margin-top:6px;padding:6px 10px;background:rgba(255,255,255,.03);border-radius:8px}
+.cal-kpi b{color:var(--text)}
+
+/* 月份主题色 */
+.m1{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.m2{background:linear-gradient(135deg,#f97316,#c2410c)}
+.m3{background:linear-gradient(135deg,#ec4899,#be185d)}
+.m4{background:linear-gradient(135deg,#22c55e,#15803d)}
+.m5{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+.m6{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.m7{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.m8{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.m9{background:linear-gradient(135deg,#10b981,#065f46)}
+.m10{background:linear-gradient(135deg,#f97316,#9a3412)}
+.m11{background:linear-gradient(135deg,#6366f1,#4338ca)}
+.m12{background:linear-gradient(135deg,#ef4444,#9f1239)}
+
+/* INSIGHT */
+.insight{background:linear-gradient(135deg,rgba(0,229,160,.06),rgba(124,110,245,.06));border:1px solid rgba(0,229,160,.18);border-radius:14px;padding:20px 22px;margin-top:18px}
+.insight h4{font-size:14px;font-weight:800;margin-bottom:8px}
+.insight p{font-size:13px;color:var(--muted);line-height:1.65}
+.insight p strong{color:var(--text)}
+
+/* DATA MONITOR */
+.monitor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}
+.monitor-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 14px;text-align:center}
+.monitor-item .m-icon{font-size:20px;margin-bottom:6px}
+.monitor-item .m-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.monitor-item .m-val{font-size:13px;font-weight:700;color:var(--text)}
+.monitor-item .m-warn{font-size:11px;color:#f87171;margin-top:4px}
+
+/* ENDING */
+.ending{background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(124,110,245,.07));border:1px solid rgba(0,229,160,.18);border-radius:20px;padding:36px;text-align:center;margin-top:48px}
+.ending h2{font-size:22px;font-weight:900;margin-bottom:12px}
+.ending p{color:var(--muted);font-size:14px;max-width:600px;margin:0 auto;line-height:1.8}
+.action-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.action-btn{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid}
+
+/* 分割线 */
+.divider{height:1px;background:var(--border);margin:32px 0}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">✅ 可落地执行版 · 2026年度</div>
+  <h1>嘉世消化·胃肠镜精查<br>美团运营完整执行方案</h1>
+  <p class="hero-sub">基于终版v2方案 + 全年12个月活动日历整合 · 即刻可执行</p>
+  <div class="hero-kpi">
+    <div class="kpi-item"><b>当前</b><span>月均到店17人</span></div>
+    <div class="kpi-item"><b>3个月目标</b><span>月到店35-40人</span></div>
+    <div class="kpi-item"><b>6个月目标</b><span>月到店50+人</span></div>
+    <div class="kpi-item"><b>全年目标</b><span>累计到店460人</span></div>
+    <div class="kpi-item"><b>好评目标</b><span>累计200条+</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══ 一、核心策略总览 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-green">STRATEGY OVERVIEW</div>
+    <h2>一、核心策略总览</h2>
+    <p>以「基础信息优化 → 精准流量获取 → 高转化套餐 → 口碑沉淀」四步闭环，打造滨湖区胃肠镜精查本地标杆</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px">🎯</div>
+      <div style="font-weight:800;font-size:15px;margin-bottom:8px">核心目标</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">以当前月均到店17人为基础，实现每月<strong style="color:var(--green)">30%-50%增长</strong>，稳定后月均到店量为当前3-5倍，逐步成为无锡滨湖区<strong style="color:var(--green)">胃肠镜精查本地标杆</strong>门店。</div>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px">⚡</div>
+      <div style="font-weight:800;font-size:15px;margin-bottom:8px">四步闭环</div>
+      <div style="display:grid;gap:6px;font-size:12px;color:var(--muted)">
+        <div style="padding:6px 10px;background:rgba(0,229,160,.06);border-radius:8px;border-left:2px solid var(--green)">① 基础信息全维度优化（1-3天）— 流量基础</div>
+        <div style="padding:6px 10px;background:rgba(124,110,245,.06);border-radius:8px;border-left:2px solid #a78bfa">② 套餐体系重构（3天内）— 转化核心</div>
+        <div style="padding:6px 10px;background:rgba(245,166,35,.06);border-radius:8px;border-left:2px solid var(--orange)">③ 流量运营&amp;精准投放（持续）— 获客引擎</div>
+        <div style="padding:6px 10px;background:rgba(59,130,246,.06);border-radius:8px;border-left:2px solid #60a5fa">④ 口碑沉淀&amp;复购转介绍（长期）— 增长飞轮</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 二、基础信息优化（第1-3天，立即执行）══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-green">PHASE 1 · DAY 1-3</div>
+    <h2>二、基础信息全维度优化 <em>— 立即执行</em></h2>
+    <p>让店铺「易搜索、显专业、增信任」，解决美团算法识别和用户初筛信任问题</p>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="font-weight:800;font-size:14px;margin-bottom:14px;color:var(--green)">📌 标题/关键词优化（直接套用）</div>
+    <div style="background:rgba(0,229,160,.06);border:1px solid rgba(0,229,160,.15);border-radius:12px;padding:16px;font-size:13px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700">主标题（直接复制）</div>
+      <div style="font-weight:800;color:var(--text);font-size:15px">嘉世消化·胃肠镜精查（无锡滨湖区店）</div>
+    </div>
+    <div style="background:rgba(124,110,245,.06);border:1px solid rgba(124,110,245,.15);border-radius:12px;padding:16px;font-size:13px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700">副标题（约18字，直接复制）</div>
+      <div style="font-weight:800;color:var(--text);font-size:15px">无痛胃肠镜｜早癌筛查｜精查不排队</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">「不排队」是对比公立医院的核心差异化，务必保留</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">
+      <strong style="color:var(--text)">关键词优先级：</strong>第一梯队（必放主标题）：无痛胃肠镜、滨湖区胃肠镜、消化道早癌筛查；第二梯队（副标题/套餐标题）：无锡胃肠镜精查、胃镜肠镜同做不排队。上线后第1周在美团商家端「搜索词报告」核查带量词，实际流量高则保留，低则调整。
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px">🖼️ 封面图制作指引（顺序&amp;规范）</div>
+      <ul class="checklist">
+        <li class="cl-green"><div class="ck-icon">1</div><div><b>主图（必须）</b><span>在真实内镜操作间拍摄，医师穿白大褂手持内镜，右上角叠加「无痛·精查·不排队」文字标签；严禁网图素材</span></div></li>
+        <li class="cl-purple"><div class="ck-icon">2</div><div><b>会员权益图</b><span>大字显示「¥99会员入口·首次评估即享折扣」，副文案「¥99抵¥299，持续享8-9折权益」，增加点击诱因</span></div></li>
+        <li class="cl-orange"><div class="ck-icon">3</div><div><b>资质图</b><span>医疗机构执业许可证实拍，加白色半透明蒙层压「资质认证」4字</span></div></li>
+        <li class="cl-blue"><div class="ck-icon">4</div><div><b>医师证图</b><span>核心医师（2-3名）半身照+姓名+从业年限+擅长方向，背景统一蓝灰色</span></div></li>
+        <li class="cl-green"><div class="ck-icon">5</div><div><b>门诊环境图</b><span>候诊区、独立检查间、干净整洁环境图，增强信任感</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px">📋 预约须知置顶文案（直接复制）</div>
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:14px;font-size:12px;color:var(--muted);line-height:1.8">
+        <strong style="color:var(--text);display:block;margin-bottom:8px">预约须知 — 检查前请注意：</strong>
+        ①胃镜：前一天晚20:00后禁食禁水，当日空腹到院<br>
+        ②肠镜：检查前一天流质饮食，当日口服肠道清洁药（到院领取）<br>
+        ③无痛项目：需家属陪同，检查后2小时内勿驾车<br>
+        ④提前1-3天致电预约，到院携带身份证<br>
+        ⑤有心脏病/高血压/糖尿病者请提前告知客服，便于术前评估
+        <div style="margin-top:10px;font-size:11px;color:var(--orange)">⚠️ 此文案同步放入套餐详情页底部，可降低重复咨询量约40%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div style="font-weight:800;font-size:14px;margin-bottom:12px">📝 SEO优化版店铺简介（直接复制上架）</div>
+    <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:16px;font-size:13px;line-height:1.8;color:var(--text)">
+      嘉世消化·胃肠镜精查 | 无锡滨湖区本地消化内镜专科，专注无痛胃肠镜精查与消化道早癌筛查，配备奥林巴斯高清内镜设备，资深消化科医师团队坐诊。<br><br>
+      服务项目：无痛胃镜精查 / 无痛肠镜精查 / 胃肠镜同做 / 消化道早癌筛查 / 幽门螺旋杆菌检测 / 术前评估+一对一咨询<br><br>
+      门店优势：①预约制不排队，当天即可出报告；②专属麻醉医师全程监护；③全程隐私保护，独立检查间；④报告电子版永久存档
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">「幽门螺旋杆菌」「当天出报告」「奥林巴斯」均为高搜索意图词，请根据实际情况确认后使用</div>
+  </div>
+</div>
+
+<!-- ══ 三、套餐体系 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-purple">PACKAGE SYSTEM</div>
+    <h2>三、套餐与会员体系 <em>— 3天内上架</em></h2>
+    <p>会员入口筛选优质客户 → 主力套餐承接转化 → 高端套餐拉升客单，全程无隐形消费</p>
+  </div>
+
+  <!-- ── 会员体系说明 ── -->
+  <div style="background:linear-gradient(135deg,rgba(0,229,160,.06) 0%,rgba(124,110,245,.06) 100%);border:1px solid rgba(0,229,160,.2);border-radius:16px;padding:24px;margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <div style="background:linear-gradient(135deg,var(--green),#7c6ef5);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎖</div>
+      <div>
+        <div style="font-weight:900;font-size:16px">嘉世消化·健康管理会员体系</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">不是便宜，是筛选——进来的人都是真正在意健康的</div>
+      </div>
+    </div>
+    <!-- 三级会员卡 -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">
+
+      <!-- 体验会员 ¥99 -->
+      <div style="background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.25);border-radius:14px;padding:20px;position:relative">
+        <div style="position:absolute;top:14px;right:14px;background:rgba(0,229,160,.15);color:var(--green);font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px">体验会员</div>
+        <div style="font-size:28px;font-weight:900;color:var(--green);margin:8px 0 4px">¥99</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px">消化健康基础评估 · 30分钟</div>
+        <div style="font-size:12px;color:var(--text);line-height:2">
+          <div>✅ 消化科医师一对一问诊评估</div>
+          <div>✅ 消化健康基础检测（含H.pylori）</div>
+          <div>✅ 个人化风险评估报告</div>
+          <div>✅ 专属检查方案建议（需不需要做镜检、做哪个级别）</div>
+          <div>✅ <strong style="color:var(--green)">¥99可抵¥299</strong>（升级任意胃肠镜套餐时抵扣）</div>
+          <div style="margin-top:8px;padding:8px 10px;background:rgba(0,229,160,.08);border-radius:8px;font-size:11px;color:var(--green)">
+            👉 后续购买胃肠镜/功能医学套餐享<strong>9折</strong>优惠（¥99会员专属）
+          </div>
+        </div>
+      </div>
+
+      <!-- 银牌会员 ¥199 -->
+      <div style="background:rgba(124,110,245,.07);border:1.5px solid rgba(124,110,245,.35);border-radius:14px;padding:20px;position:relative">
+        <div style="position:absolute;top:14px;right:14px;background:rgba(124,110,245,.2);color:#a78bfa;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px">银牌会员 ⭐</div>
+        <div style="font-size:28px;font-weight:900;color:#a78bfa;margin:8px 0 4px">¥199</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px">年度会员 · 全系服务85折</div>
+        <div style="font-size:12px;color:var(--text);line-height:2">
+          <div>✅ 包含体验会员全部权益</div>
+          <div>✅ 胃肠镜精查套餐 <strong style="color:#a78bfa">85折</strong>（688→585 / 888→755）</div>
+          <div>✅ 功能医学检测套餐 <strong style="color:#a78bfa">85折</strong></div>
+          <div>✅ XYMOGEN/DFH补剂购买 <strong style="color:#a78bfa">85折</strong></div>
+          <div>✅ 年度健康咨询次数：<strong>3次</strong>（微信/到店均可）</div>
+          <div>✅ 检查结果永久建档，下次复查自动提醒</div>
+          <div style="margin-top:8px;padding:8px 10px;background:rgba(124,110,245,.1);border-radius:8px;font-size:11px;color:#a78bfa">
+            💡 适合：有一定健康意识，计划定期管理消化健康的人
+          </div>
+        </div>
+      </div>
+
+      <!-- 金牌会员 ¥399 -->
+      <div style="background:linear-gradient(135deg,rgba(245,166,35,.09),rgba(239,68,68,.06));border:1.5px solid rgba(245,166,35,.4);border-radius:14px;padding:20px;position:relative">
+        <div style="position:absolute;top:14px;right:14px;background:linear-gradient(90deg,rgba(245,166,35,.25),rgba(239,68,68,.2));color:var(--orange);font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px">金牌会员 👑 推荐</div>
+        <div style="font-size:28px;font-weight:900;background:linear-gradient(90deg,var(--orange),#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0 4px">¥399</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px">年度会员 · 全系服务8折</div>
+        <div style="font-size:12px;color:var(--text);line-height:2">
+          <div>✅ 包含银牌会员全部权益</div>
+          <div>✅ 胃肠镜精查套餐 <strong style="color:var(--orange)">8折</strong>（688→550 / 888→710 / 1288→1030）</div>
+          <div>✅ 功能医学检测套餐 <strong style="color:var(--orange)">8折</strong></div>
+          <div>✅ XYMOGEN/DFH补剂购买 <strong style="color:var(--orange)">8折</strong></div>
+          <div>✅ 年度健康咨询次数：<strong>不限次</strong>（微信随时可问）</div>
+          <div>✅ 专属主诊医生绑定，全年病程跟踪负责</div>
+          <div>✅ 家庭成员同检享<strong>同等折扣</strong>（金牌权益可带1人）</div>
+          <div style="margin-top:8px;padding:8px 10px;background:rgba(245,166,35,.1);border-radius:8px;font-size:11px;color:var(--orange)">
+            💡 适合：重视健康管理、有家族史、需要长期跟踪管理的人群
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 会员权益对比 -->
+    <div style="margin-top:16px;overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border)">
+            <th style="text-align:left;padding:8px 10px;color:var(--muted);font-weight:600">权益项目</th>
+            <th style="text-align:center;padding:8px 10px;color:var(--green);font-weight:700">体验 ¥99</th>
+            <th style="text-align:center;padding:8px 10px;color:#a78bfa;font-weight:700">银牌 ¥199</th>
+            <th style="text-align:center;padding:8px 10px;color:var(--orange);font-weight:700">金牌 ¥399</th>
+          </tr>
+        </thead>
+        <tbody style="color:var(--muted)">
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+            <td style="padding:7px 10px">医师一对一评估（30min）</td>
+            <td style="text-align:center;color:var(--green)">✅ 含</td><td style="text-align:center;color:#a78bfa">✅ 含</td><td style="text-align:center;color:var(--orange)">✅ 含</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+            <td style="padding:7px 10px">胃肠镜套餐折扣</td>
+            <td style="text-align:center;color:var(--green)">9折（¥99抵¥299）</td><td style="text-align:center;color:#a78bfa">85折</td><td style="text-align:center;color:var(--orange)">8折</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+            <td style="padding:7px 10px">功能医学/菌群/不耐受</td>
+            <td style="text-align:center">9折</td><td style="text-align:center;color:#a78bfa">85折</td><td style="text-align:center;color:var(--orange)">8折</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+            <td style="padding:7px 10px">XYMOGEN/DFH补剂</td>
+            <td style="text-align:center">9折</td><td style="text-align:center;color:#a78bfa">85折</td><td style="text-align:center;color:var(--orange)">8折</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+            <td style="padding:7px 10px">年度健康咨询</td>
+            <td style="text-align:center">—</td><td style="text-align:center;color:#a78bfa">3次</td><td style="text-align:center;color:var(--orange)">不限次</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+            <td style="padding:7px 10px">专属主诊医生绑定</td>
+            <td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center;color:var(--orange)">✅ 含</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 10px">家庭成员同享折扣</td>
+            <td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center;color:var(--orange)">带1人同享8折</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── 检查套餐（会员价展示）── -->
+  <div style="font-weight:800;font-size:14px;margin:24px 0 12px;color:var(--muted)">📋 检查套餐（会员价对照）</div>
+  <div class="pkg-grid">
+    <!-- 主力款A -->
+    <div class="pkg" style="background:linear-gradient(135deg,rgba(124,110,245,.1),rgba(124,110,245,.04));border-color:rgba(124,110,245,.3)">
+      <div class="pkg-badge" style="background:rgba(124,110,245,.15);color:#a78bfa">主力款A</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">无痛胃肠镜精查单人套餐</div>
+      <div class="pkg-price" style="color:#a78bfa">¥688</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">
+        体验会员 ¥99抵¥299→<strong style="color:var(--green)">¥389</strong> ·
+        银牌→<strong style="color:#a78bfa">¥585</strong> ·
+        金牌→<strong style="color:var(--orange)">¥550</strong>
+      </div>
+      <div class="pkg-items">
+        · 无痛胃肠镜核心精查<br>
+        · 专业医师规范操作<br>
+        · 高清影像拍摄<br>
+        · 详细检查报告<br>
+        · 医师一对一报告解读<br>
+        · 术后健康指导
+      </div>
+      <div class="pkg-tag" style="background:rgba(124,110,245,.12);color:#a78bfa">滨湖区专属价·性价比核心</div>
+    </div>
+    <!-- 主力款B -->
+    <div class="pkg" style="background:linear-gradient(135deg,rgba(245,166,35,.08),rgba(245,166,35,.03));border-color:rgba(245,166,35,.25)">
+      <div class="pkg-badge" style="background:rgba(245,166,35,.15);color:var(--orange)">主力款B</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">无痛胃肠镜同做精查（含活检）</div>
+      <div class="pkg-price" style="color:var(--orange)">¥888</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">
+        体验会员 ¥99抵¥299→<strong style="color:var(--green)">¥589</strong> ·
+        银牌→<strong style="color:#a78bfa">¥755</strong> ·
+        金牌→<strong style="color:var(--orange)">¥710</strong>
+      </div>
+      <div class="pkg-items">
+        · 胃+肠同次麻醉完成<br>
+        · 含活检病理检查<br>
+        · 比分两次做更省时省麻醉<br>
+        · 全程报告精读解析<br>
+        · 术后健康管理指导
+      </div>
+      <div class="pkg-tag" style="background:rgba(245,166,35,.1);color:var(--orange)">同做省时省钱·高价值感知</div>
+    </div>
+    <!-- 高端款 -->
+    <div class="pkg" style="background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(239,68,68,.03));border-color:rgba(239,68,68,.25)">
+      <div class="pkg-badge" style="background:rgba(239,68,68,.15);color:#f87171">高端款</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">消化道早癌精查套餐</div>
+      <div class="pkg-price" style="color:#f87171">¥1288</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">
+        体验会员 ¥99抵¥299→<strong style="color:var(--green)">¥989</strong> ·
+        银牌→<strong style="color:#a78bfa">¥1095</strong> ·
+        金牌→<strong style="color:var(--orange)">¥1030</strong>
+      </div>
+      <div class="pkg-items">
+        · 奥林巴斯X1高清精查<br>
+        · 含NBI/染色等精查技术<br>
+        · 早癌筛查专项评估<br>
+        · 全面消化道健康分析<br>
+        · 专家级一对一解读<br>
+        · 年度复查预约绿通
+      </div>
+      <div class="pkg-tag" style="background:rgba(239,68,68,.1);color:#f87171">早癌筛查刚需·有家族史人群</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>💡 这套体系的底层逻辑</h4>
+    <p>
+      <strong>¥99不是便宜，是筛选。</strong>愿意花99块来做健康评估的人，本身就是有健康意识、愿意为健康付费的客群。这和¥9.9引来的人群画像完全不同，后续转化质量高出数倍。<br><br>
+      <strong>会员折扣的算法：</strong>金牌会员¥399入会，首次做688元主力款A享8折（550元），已比非会员省138元；若再买一次营养素或功能医学检测，会员费就完全回本。这让客户算得清、算得值，自然愿意升级。<br><br>
+      <strong>美团上架建议：</strong>将¥99体验会员作为单独套餐上架，标题写「消化健康评估+30分钟专家问诊+后续套餐最高省399元」，这样标题本身就在传递价值感，而非低价信号。
+    </p>
+  </div>
+</div>
+
+<!-- ══ 四、客服话术（可直接使用）══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-orange">SCRIPTS · READY TO USE</div>
+    <h2>四、客服话术 <em>— 直接复制使用</em></h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:var(--green)">📞 ¥99体验会员下单后电话话术</div>
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:14px;font-size:12px;color:var(--muted);line-height:1.8">
+        「您好，我是嘉世消化的小[X]，看到您刚购买了消化健康基础评估，太好了！我们会安排一位消化科专科医师，用30分钟专门帮您把现在肠胃的状态摸清楚——需不需要做镜检、做哪个级别，都会直接告诉您，不会让您一头雾水。请问您方便哪天来？工作日和周末都有档期，这周[X]和[X]还有名额。」
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(0,229,160,.08);border-radius:8px;font-size:11px;color:var(--green)">
+          关键点：① 强调「给出明确答案」而非「让你来做检查」② 不急着推升级，先让他信任这次评估的价值 ③ 到店之后医师评估完自然过渡到套餐推荐。目标到店转化率：60%+
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:var(--blue)">📱 下单后1小时内微信推送模板</div>
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:14px;font-size:12px;color:var(--muted);line-height:1.8">
+        「您好！[姓名]，我是嘉世消化的[客服姓名]～ 感谢您成为嘉世健康管理会员，以下是到店须知请收好：<br>
+        ①预约时间：[日期][时间]到院<br>
+        ②地址：无锡市滨湖区[具体地址]（点击导航→[链接]）<br>
+        ③本次评估无需空腹，轻松来即可，约30分钟<br>
+        ④您的会员权益已激活，后续胃肠镜/功能医学套餐均可享受会员折扣<br>
+        ⑤联系：0510-88885177（如需改期请提前1天告知）<br>
+        期待您的到来，有任何问题随时找我～」
+        <div style="margin-top:10px;font-size:11px;color:var(--blue)">到店前一天再发简短提醒：「明天[时间]见～记得带上您的就诊卡或身份证哦」</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:var(--purple)">🔼 评估结束后·自然升级话术</div>
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:14px;font-size:12px;color:var(--muted);line-height:1.8">
+        医师评估结束后，自然过渡：「根据您的情况，建议做[具体套餐]。您目前是体验会员，可以用¥99直接抵扣¥299，实际付[金额]就好。如果您觉得以后也想定期做健康管理，可以考虑升级银牌或金牌会员，每次检查都能省一笔——您看更倾向哪种方式？」
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(124,110,245,.08);border-radius:8px;font-size:11px;color:#a78bfa">
+          关键技巧：不要硬推会员，把选择权给客户。大多数人算过账后会主动升级。金牌399首次就能省138+，账算得过去自然不用多说。
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:var(--green)">⭐ 引导好评话术（检查/评估完成后）</div>
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:14px;font-size:12px;color:var(--muted);line-height:1.8">
+        「[姓名]，今天的[评估/检查]完成了，感觉还满意吗？如果今天的服务对您有帮助，能在美团帮我们写几句真实感受吗？您的评价能让更多有需要的朋友找到我们～」
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(0,229,160,.06);border-radius:8px;font-size:11px">
+          好评引导维度（印在二维码小卡片上发给客户）：<br>
+          ①预约方便程度 ②医师专业度和沟通感受 ③评估结论是否清晰 ④整体值不值得推荐给朋友<br>
+          <span style="color:var(--green)">带图好评权重更高，字数建议超20字、覆盖2-3个维度效果最好</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:var(--red)">🔄 爽约用户挽回SOP</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.8">
+        <div style="padding:6px 10px;background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:6px">当天：「今天没看到您来，是有临时状况吗？可以帮您改期的，名额好排～」</div>
+        <div style="padding:6px 10px;background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:6px">48小时内：再跟进一次，提供改期绿色通道</div>
+        <div style="padding:6px 10px;background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:6px">3次无回应：转入休眠池，到期前15天最后触达：「您的会员评估还有15天到期，我们可以安排最近档期～」</div>
+        <div style="padding:6px 10px;background:rgba(239,68,68,.06);border-radius:8px;font-size:11px;color:#f87171">爽约率目标：体验会员≤30%，主力款/高端款≤20%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ 五、2026全年月度活动日历 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-red">ANNUAL CALENDAR 2026</div>
+    <h2>五、2026全年月度活动日历 <em>— 每月至少一次，节点精准落地</em></h2>
+    <p>结合国家法定节假日 + 医疗健康热点 + 电商大促节点，全年活动有据可查、提前3-5天设置完成</p>
+  </div>
+
+  <div class="cal-grid">
+
+    <!-- 1月 -->
+    <div class="cal-card">
+      <div class="cal-head m1">
+        <div class="cal-month">01</div>
+        <div class="cal-info">
+          <div class="cal-name">一月 · 元旦新年</div>
+          <div class="cal-theme">新年第一检·肠胃轻松迎春节</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🎉 元旦限时特惠<span class="ctag" style="background:rgba(239,68,68,.15);color:#f87171">节日促销</span></div>
+          <div class="cal-item-desc">1月1-10日，688元主力款立减50元→638元，限量30个，美团后台设置秒杀标。文案：「春节大鱼大肉前，先给肠胃做个年检，检出问题早治疗，过年吃嘛嘛香」</div>
+          <div class="cal-price" style="background:rgba(239,68,68,.1);color:#f87171">¥638（原¥688）限30个</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">⏰ 年终体检季收尾<span class="ctag" style="background:rgba(0,229,160,.12);color:var(--green)">稀缺感</span></div>
+          <div class="cal-item-desc">主打「今年最后一波体检档期」，副文案：「元旦后预约排到春节前，现在约还来得及」。到店赠「肠胃健康科普手册」1本（成本＜5元）</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>80元</b> | 到店目标：<b>25人</b> | 人群定向：<b>30-60岁滨湖区</b></div>
+      </div>
+    </div>
+
+    <!-- 2月 -->
+    <div class="cal-card">
+      <div class="cal-head m2">
+        <div class="cal-month">02</div>
+        <div class="cal-info">
+          <div class="cal-name">二月 · 春节+情人节</div>
+          <div class="cal-theme">年后消化大修·胃肠镜同做省麻醉</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🧧 春节不打烊·年后第一检<span class="ctag" style="background:rgba(249,115,22,.15);color:#fb923c">春节</span></div>
+          <div class="cal-item-desc">2026年春节2月15-23日，正月初三（2月17日）起接受预约。主图换春节喜庆版，重推888元同做款→798元，含报告精读解析1次。文案：「全家吃了一个月，你的肠胃还撑得住吗？」</div>
+          <div class="cal-price" style="background:rgba(249,115,22,.1);color:#fb923c">¥798（原¥888）限2月全月</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">💝 情人节双人健康礼<span class="ctag" style="background:rgba(236,72,153,.15);color:#f472b6">情人节</span></div>
+          <div class="cal-item-desc">2月14日，两人同购主力款688元各立减80元（共省160元）。文案：「爱Ta，就送Ta一份无忧精查」。2月10日提前上架，设置「仅剩XX份」数字动态更新</div>
+          <div class="cal-price" style="background:rgba(236,72,153,.1);color:#f472b6">¥608/人（共省160元）</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>春节前60元/春节后120元</b> | 到店目标：<b>20人</b>（节后反弹期力争单周5-6人）</div>
+      </div>
+    </div>
+
+    <!-- 3月 -->
+    <div class="cal-card">
+      <div class="cal-head m3">
+        <div class="cal-month">03</div>
+        <div class="cal-info">
+          <div class="cal-name">三月 · 妇女节+春季体检</div>
+          <div class="cal-theme">她健康·女性消化道健康专场</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">👸 3.8女神节健康礼遇<span class="ctag" style="background:rgba(236,72,153,.15);color:#f472b6">女神节</span></div>
+          <div class="cal-item-desc">3月6-12日，女性客户购买688元主力款立减60元→628元，赠「消化健康体检指南」电子手册，到店扫码领取。文案：「最懂自己的礼物，从了解自己的肠胃开始」</div>
+          <div class="cal-price" style="background:rgba(236,72,153,.1);color:#f472b6">¥628（仅限女性用户）</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">👯 母女/闺蜜同行价<span class="ctag" style="background:rgba(0,229,160,.12);color:var(--green)">拉新</span></div>
+          <div class="cal-item-desc">两位女性同日检查，第二人享8.5折（688×0.85=585元）。强调「陪伴检查，互相监督，不爽约」。同期发布内容：「女性最容易忽视的3种消化道信号——你中了几条？」</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>100元</b>，增加「25-50岁女性」定向 | 到店目标：<b>30人</b>，女性占比40%+</div>
+      </div>
+    </div>
+
+    <!-- 4月 -->
+    <div class="cal-card">
+      <div class="cal-head m4">
+        <div class="cal-month">04</div>
+        <div class="cal-info">
+          <div class="cal-name">四月 · 清明+肿瘤防治宣传周</div>
+          <div class="cal-theme">早癌筛查季·高端款主推月</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🎗️ 全国肿瘤防治宣传周主推<span class="ctag" style="background:rgba(34,197,94,.15);color:#4ade80">健康节点</span></div>
+          <div class="cal-item-desc">4月15-21日，1288元早癌筛查套餐特惠→1088元（省200元），限量20个。配套内容：「消化道早癌5年生存率超90%，但晚期只有20%——你上次查肠胃是什么时候？」</div>
+          <div class="cal-price" style="background:rgba(34,197,94,.1);color:#4ade80">¥1088（原¥1288）限20个</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🌿 清明假期不打烊<span class="ctag" style="background:rgba(59,130,246,.12);color:#60a5fa">假期档期</span></div>
+          <div class="cal-item-desc">4月4-6日清明正常接诊，主打「假期空闲，正好来查一次」，688元主力款维持原价，承接内容营销引来的流量。重点推荐「40岁+高危人群筛查套餐」</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>150-200元</b>（肿瘤防治周加码）| 到店目标：<b>35人</b>，高端款占比20%+</div>
+      </div>
+    </div>
+
+    <!-- 5月 -->
+    <div class="cal-card">
+      <div class="cal-head m5">
+        <div class="cal-month">05</div>
+        <div class="cal-info">
+          <div class="cal-name">五月 · 五一+母亲节</div>
+          <div class="cal-theme">妈妈节精查礼·5.29世界肠道健康日</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">👩 母亲节孝亲体检<span class="ctag" style="background:rgba(20,184,166,.15);color:#2dd4bf">母亲节</span></div>
+          <div class="cal-item-desc">5月10日母亲节，子女为妈妈预约主力款688元预售立减100元→588元，限量40个。文案：「今年母亲节，送妈妈一份检查报告」。五一5月1-5日同步推广，冲刺销量</div>
+          <div class="cal-price" style="background:rgba(20,184,166,.1);color:#2dd4bf">¥588（原¥688）限40个</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🌍 5.29世界肠道健康日·年度重磅<span class="ctag" style="background:rgba(239,68,68,.15);color:#f87171">年度必打</span></div>
+          <div class="cal-item-desc">全年最重要医疗健康节点！双镜套餐年度最大力度优惠，联动线下科普活动，全渠道推广。美团内容区发布「你的肠子健康吗？世界肠道健康日自查清单」</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>120-150元</b> | 到店目标：<b>38人</b> | 五一+母亲节+肠道健康日三节点连打</div>
+      </div>
+    </div>
+
+    <!-- 6月 -->
+    <div class="cal-card">
+      <div class="cal-head m6">
+        <div class="cal-month">06</div>
+        <div class="cal-info">
+          <div class="cal-name">六月 · 端午+父亲节（双节合一！）</div>
+          <div class="cal-theme">双节爸爸礼·粽香养胃检查套餐</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">👨 父亲节孝心体检<span class="ctag" style="background:rgba(59,130,246,.15);color:#60a5fa">父亲节</span></div>
+          <div class="cal-item-desc">⚠️ 2026年端午6月19-21日与父亲节6月21日罕见双节合一，务必提前3周筹备！高配款888元→788元，额外赠「粽子礼品」（提前采购备货）。文案：「爸爸总说没事，这次让检查说话」</div>
+          <div class="cal-price" style="background:rgba(59,130,246,.1);color:#60a5fa">¥788（原¥888）+粽子礼</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🎋 端午节「肠胃话题」引流<span class="ctag" style="background:rgba(0,229,160,.12);color:var(--green)">内容营销</span></div>
+          <div class="cal-item-desc">发布内容：「端午多吃粽子，这3类人肠胃要当心」，话题引流到胃肠检查套餐。双节流量叠加，是全年内容曝光最容易出圈的节点之一</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>150-200元</b> | 到店目标：<b>40人</b> | ⚠️提前3周完成活动设置</div>
+      </div>
+    </div>
+
+    <!-- 7月 -->
+    <div class="cal-card">
+      <div class="cal-head m7">
+        <div class="cal-month">07</div>
+        <div class="cal-info">
+          <div class="cal-name">七月 · 暑假</div>
+          <div class="cal-theme">青年肠胃保卫战·家庭亲子体检季</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🎓 暑假青年专属优惠<span class="ctag" style="background:rgba(139,92,246,.15);color:#c084fc">青年人群</span></div>
+          <div class="cal-item-desc">35岁以下客户购买主力款688元享9折→619元，主打年轻群体健康意识养成。文案：「趁年轻，把该检的查了，别等35岁后才后悔」</div>
+          <div class="cal-price" style="background:rgba(139,92,246,.1);color:#c084fc">¥619（35岁以下专属）</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">👨‍👩‍👧 家庭同检8.5折<span class="ctag" style="background:rgba(245,166,35,.12);color:var(--orange)">亲子场景</span></div>
+          <div class="cal-item-desc">暑假期间父母+子女同日检查享8.5折，主打「带爸妈来做个检查」场景，承接6月父亲节活动余温。发布内容：「夏季冷饮对胃的伤害——你的胃还好吗？」</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>100元</b> | 到店目标：<b>35人</b> | 重点增加「20-35岁」人群定向</div>
+      </div>
+    </div>
+
+    <!-- 8月 -->
+    <div class="cal-card">
+      <div class="cal-head m8">
+        <div class="cal-month">08</div>
+        <div class="cal-info">
+          <div class="cal-name">八月 · 七夕+立秋</div>
+          <div class="cal-theme">秋检预热早鸟·七夕双人套餐</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">💑 七夕双人健康礼<span class="ctag" style="background:rgba(245,166,35,.12);color:var(--orange)">七夕</span></div>
+          <div class="cal-item-desc">七夕（8月25日），双人同购主力款各减80元→649元/人，文案：「爱你就陪你去检查——最浪漫的事是两个人都健康」。限量50组，提前设置倒计时</div>
+          <div class="cal-price" style="background:rgba(245,166,35,.1);color:var(--orange)">¥649/人（双人同购）</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🍂 立秋秋季预热早鸟<span class="ctag" style="background:rgba(16,185,129,.15);color:#34d399">预热</span></div>
+          <div class="cal-item-desc">立秋后推出「秋季体检早鸟预约」，现在预约9月档期享提前锁价。发布内容：「立秋后肠胃调理攻略」，为9-10月旺季蓄水。8月底提前筹备秋季促销物料</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>80-150元</b> | 到店目标：<b>35人</b></div>
+      </div>
+    </div>
+
+    <!-- 9月 -->
+    <div class="cal-card">
+      <div class="cal-head m9">
+        <div class="cal-month">09</div>
+        <div class="cal-info">
+          <div class="cal-name">九月 · 秋季体检旺季</div>
+          <div class="cal-theme">全年最强体检季·冲刺好评里程碑</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🚀 秋季体检全面爆发<span class="ctag" style="background:rgba(16,185,129,.15);color:#34d399">全年旺季</span></div>
+          <div class="cal-item-desc">中秋9月25-27日主打家庭体检，赠月饼礼盒（提前备货）。9-10月是全年体检搜索高峰，全线套餐全面推广，搭配美团平台秋季体检专题报名，广告预算全年最高月份</div>
+          <div class="cal-price" style="background:rgba(16,185,129,.1);color:#34d399">全线产品 · 中秋到店赠月饼礼盒</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">📣 好评冲刺100条里程碑<span class="ctag" style="background:rgba(0,229,160,.12);color:var(--green)">口碑冲刺</span></div>
+          <div class="cal-item-desc">9月集中引导好评，冲刺100条总好评里程碑。到达100条后发布「感谢100位信任嘉世消化的朋友」感恩动态，同时启动企业团检对接（10人以上7折）</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>200元（全年最高）</b> | 到店目标：<b>45人</b> | 同步对接企业团检</div>
+      </div>
+    </div>
+
+    <!-- 10月 -->
+    <div class="cal-card">
+      <div class="cal-head m10">
+        <div class="cal-month">10</div>
+        <div class="cal-info">
+          <div class="cal-name">十月 · 国庆+世界胃肠病日</div>
+          <div class="cal-theme">黄金周精查节·双节点叠加</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🇨🇳 国庆黄金周孝亲体检<span class="ctag" style="background:rgba(249,115,22,.15);color:#fb923c">国庆</span></div>
+          <div class="cal-item-desc">国庆10月1-7日，主力款立减70元→618元，文案：「十一假期留无锡，正好带父母来检查」。子女付款享折扣，主打孝亲场景，限量60个</div>
+          <div class="cal-price" style="background:rgba(249,115,22,.1);color:#fb923c">¥618（原¥688）限60个</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🎗️ 10.29世界胃肠病日<span class="ctag" style="background:rgba(239,68,68,.15);color:#f87171">健康节点</span></div>
+          <div class="cal-item-desc">10月29日世界胃肠病日，高端款1288元→1088元（省200元），发布内容：「你的胃肠镜检查，多久没做了？」重点激活有检查意愿但一直拖延的人群</div>
+          <div class="cal-price" style="background:rgba(239,68,68,.1);color:#f87171">¥1088（原¥1288）世界胃肠病日专属</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>200元</b> | 到站目标：<b>45人</b> | 国庆+健康节点双爆发</div>
+      </div>
+    </div>
+
+    <!-- 11月 -->
+    <div class="cal-card">
+      <div class="cal-head m11">
+        <div class="cal-month">11</div>
+        <div class="cal-info">
+          <div class="cal-name">十一月 · 双十一</div>
+          <div class="cal-theme">双11全线最大折扣·年度电商大促</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">🛒 双11全线最大折扣<span class="ctag" style="background:rgba(99,102,241,.15);color:#818cf8">双11</span></div>
+          <div class="cal-item-desc">688元主力款→588元；888元高配款→768元；1288元高端款→1088元。11月11日当天叠加「到店赠礼」（肠胃手册+益生菌体验装，成本＜30元）。文案：「双11别只买衣服买健康——限时最大力度，年底用完就清零」</div>
+          <div class="cal-price" style="background:rgba(99,102,241,.1);color:#818cf8">三档全线立减100-200元</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🏢 企业年终团检特供<span class="ctag" style="background:rgba(245,166,35,.12);color:var(--orange)">B端</span></div>
+          <div class="cal-item-desc">推出「企业双11团检方案」：10人以上团检主力款打7.5折（516元/人），适合企业年终福利采购。老客提前1天发微信：「明天双十一，专属回购折扣提前放给你」</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>双11当天300元/其他200元</b> | 到站目标：<b>45人</b>，双11下单目标<b>30单</b>（含12月兑付）</div>
+      </div>
+    </div>
+
+    <!-- 12月 -->
+    <div class="cal-card">
+      <div class="cal-head m12">
+        <div class="cal-month">12</div>
+        <div class="cal-info">
+          <div class="cal-name">十二月 · 年终收官</div>
+          <div class="cal-theme">年末最后一检·2027预售锁客</div>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-item">
+          <div class="cal-item-title">⏳ 年末稀缺感营销<span class="ctag" style="background:rgba(239,68,68,.15);color:#f87171">年终</span></div>
+          <div class="cal-item-desc">12月全月主打「今年最后一批精查名额」，688元维持双11优惠价至12月20日，12月21日后恢复原价。文案：「今年拖到了12月，还有最后一次机会——别让明年再说变成永远的借口」</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-item-title">🔮 2027年早鸟预售<span class="ctag" style="background:rgba(16,185,129,.15);color:#34d399">锁客</span></div>
+          <div class="cal-item-desc">12月20日起开售2027年套餐：688元主力款预付定金199元（抵300元），2027年1月起可用。全年到店2次以上老客赠「年度消化健康档案」，增强粘性，转介绍率目标25%+</div>
+          <div class="cal-price" style="background:rgba(16,185,129,.1);color:#34d399">定金¥199抵¥300 · 锁定次年客户</div>
+        </div>
+        <div class="cal-kpi">广告日预算：<b>150元→100元（逐步收尾）</b> | 到站目标：<b>50人</b>（含双11兑付）| 全年累计目标：<b>460人</b></div>
+      </div>
+    </div>
+
+  </div><!-- /cal-grid -->
+
+  <!-- 汇总表 -->
+  <div class="card" style="margin-top:24px;overflow-x:auto">
+    <div style="font-weight:800;font-size:14px;margin-bottom:16px">📊 全年活动汇总表（可打印）</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>月份</th>
+          <th>核心节点</th>
+          <th>活动主题</th>
+          <th>主推产品</th>
+          <th>核心优惠</th>
+          <th>广告日预算</th>
+          <th>到店目标</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:700">1月</td><td>元旦1/1-3</td><td>新年第一检</td><td>主力款688</td><td>立减50→<strong>638元</strong>，限30个</td><td>80元</td><td>25人</td></tr>
+        <tr><td style="font-weight:700">2月</td><td>春节2/15+情人节2/14</td><td>年后消化大修</td><td>高配款888</td><td>→<strong>798元</strong>+情人节双人各减80</td><td>60-120元</td><td>20人</td></tr>
+        <tr><td style="font-weight:700">3月</td><td>妇女节3/8</td><td>她健康专场</td><td>主力款688</td><td>女性立减60→<strong>628元</strong>+双人8.5折</td><td>100元</td><td>30人</td></tr>
+        <tr><td style="font-weight:700">4月</td><td>清明+肿瘤防治周4/15-21</td><td>早癌筛查月</td><td>高端款1288</td><td>立减200→<strong>1088元</strong>，限20个</td><td>150-200元</td><td>35人</td></tr>
+        <tr><td style="font-weight:700">5月</td><td>五一5/1-5+母亲节5/10+5.29肠道日</td><td>妈妈节精查礼</td><td>主力款688</td><td>预售立减100→<strong>588元</strong>，限40个</td><td>120-150元</td><td>38人</td></tr>
+        <tr><td style="font-weight:700;color:var(--orange)">6月⚠️</td><td>端午+父亲节6/21（双节合一！）</td><td>双节爸爸礼</td><td>高配款888</td><td>立减100→<strong>788元</strong>+粽子礼品</td><td>150-200元</td><td>40人</td></tr>
+        <tr><td style="font-weight:700">7月</td><td>暑假</td><td>青年肠胃保卫战</td><td>主力款688</td><td>35岁以下9折→<strong>619元</strong>+家庭8.5折</td><td>100元</td><td>35人</td></tr>
+        <tr><td style="font-weight:700">8月</td><td>七夕8/25+立秋</td><td>秋检预热早鸟</td><td>主力款688</td><td>七夕双人各减80→<strong>649元</strong></td><td>80-150元</td><td>35人</td></tr>
+        <tr><td style="font-weight:700;color:var(--green)">9月🔥</td><td>中秋9/25-27</td><td>全年冲量主力月</td><td>全线产品</td><td>赠月饼礼盒+好评冲100条里程碑</td><td>200元</td><td>45人</td></tr>
+        <tr><td style="font-weight:700">10月</td><td>国庆10/1-7+世界胃肠病日10/29</td><td>黄金周精查节</td><td>主力款+高端款</td><td>国庆立减70→<strong>618元</strong>+高端→1088</td><td>200元</td><td>45人</td></tr>
+        <tr><td style="font-weight:700;color:var(--purple)">11月🔥</td><td>双十一11/11</td><td>双11全线最大折扣</td><td>全线产品</td><td>主力款→<strong>588元</strong>，高端→1088元</td><td>200-300元</td><td>45人</td></tr>
+        <tr><td style="font-weight:700">12月</td><td>年终收官+元旦预热</td><td>年末最后一检</td><td>主力款+预售</td><td>维持双11价至20日+2027早鸟定金199</td><td>100-150元</td><td>50人</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <h4>⚠️ 执行注意事项（必看）</h4>
+    <p>
+      ①所有节日优惠需<strong>提前3-5天</strong>在美团后台设置完成，节假日活动需提前<strong>15天</strong>向美团BD申报<br>
+      ②每月活动预算建议在月初门店周会时根据上月数据<strong>动态调整</strong>，不做刚性预算<br>
+      ③<strong>6月端午+父亲节双节合一</strong>，务必提前3周筹备，不可错过<br>
+      ④所有「赠品」类活动（月饼/粽子/手册）须提前采购备货，标注合规来源<br>
+      ⑤每次活动结束后<strong>24小时内</strong>输出单次活动复盘表：曝光量/下单量/到店量/成本/ROI
+    </p>
+  </div>
+</div>
+
+
+<!-- ══ 六、落地执行时间表 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-blue">EXECUTION TIMELINE</div>
+    <h2>六、落地执行时间表 <em>— 分阶段推进</em></h2>
+  </div>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--green);background:var(--green)"></div>
+        <div class="tl-head">
+          <div class="tl-day" style="background:rgba(0,229,160,.12);color:var(--green)">第1-3天</div>
+          <div class="tl-title">基础信息全优化 · 套餐上架 · 资质置顶</div>
+        </div>
+        <ul class="tl-body">
+          <li>更新店铺主标题/副标题/分类，嵌入核心关键词</li>
+          <li>按封面图顺序制作并上传5张主图</li>
+          <li>上架全部套餐（¥99体验会员/¥199银牌会员/¥399金牌会员/主力款688/高配款888/高端款1288）</li>
+          <li>置顶医疗机构执业许可证、医师资质、医师介绍板块</li>
+          <li>更新店铺简介为SEO优化版，加「预约须知」置顶</li>
+          <li style="color:var(--orange)">⚠️ 责任方：运营团队+门店</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#a78bfa;background:#a78bfa"></div>
+        <div class="tl-head">
+          <div class="tl-day" style="background:rgba(124,110,245,.12);color:#a78bfa">第4-7天</div>
+          <div class="tl-title">开启在线咨询 · 培训客服 · 设置自动回复</div>
+        </div>
+        <ul class="tl-body">
+          <li>开启美团在线咨询功能，设置常见问题自动回复（参考文案模板）</li>
+          <li>培训门店客服：会员套餐承接话术、评估预约流程、微信推送模板</li>
+          <li>配置企业微信，用于下单后1小时内发送到店须知</li>
+          <li>设置数据日报看板（飞书/钉钉表格）</li>
+          <li style="color:var(--orange)">⚠️ 责任方：运营团队+门店客服</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--orange);background:var(--orange)"></div>
+        <div class="tl-head">
+          <div class="tl-day" style="background:rgba(245,166,35,.12);color:var(--orange)">第2-4周</div>
+          <div class="tl-title">内容运营 · 平台活动 · 引导好评 · 数据监控</div>
+        </div>
+        <ul class="tl-body">
+          <li>每周在美团图文内容区发布1-2篇科普文章，含关键词自然嵌入</li>
+          <li>参与美团平台体检专题活动报名</li>
+          <li>对到店完成检查的用户引导好评（递二维码卡片+话术）</li>
+          <li>对下单7天未预约的用户主动致电回访</li>
+          <li>每日18:00填写数据日报，每周一快速复盘</li>
+          <li style="color:var(--orange)">⚠️ 责任方：运营团队+门店</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#60a5fa;background:#60a5fa"></div>
+        <div class="tl-head">
+          <div class="tl-day" style="background:rgba(59,130,246,.12);color:#60a5fa">每月底</div>
+          <div class="tl-title">月度数据复盘 · 策略优化 · 下月目标拆解</div>
+        </div>
+        <ul class="tl-body">
+          <li>分析当月到店量/好评数/各套餐转化率/付费ROI</li>
+          <li>输出单月活动复盘表：曝光/下单/到店/成本对比</li>
+          <li>针对异常数据（曝光高点击低/下单高到店低）制定优化方案</li>
+          <li>按模板拆解下月目标，调整广告预算，筹备下月节点活动</li>
+          <li style="color:var(--orange)">⚠️ 责任方：运营团队主导</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 七、数据监控看板 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-purple">DATA MONITORING</div>
+    <h2>七、数据监控看板 <em>— 每日必看指标</em></h2>
+  </div>
+  <div class="monitor-grid">
+    <div class="monitor-item">
+      <div class="m-icon">👁️</div>
+      <div class="m-label">店铺曝光量</div>
+      <div class="m-val">每日监控</div>
+      <div class="m-warn">预警：连续下降3天→检查关键词排名</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">🖱️</div>
+      <div class="m-label">点击转化率CTR</div>
+      <div class="m-val">目标≥1.2%</div>
+      <div class="m-warn">预警：连续3天＜1.2%→立即更换主图</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">💬</div>
+      <div class="m-label">日咨询量</div>
+      <div class="m-val">每日监控</div>
+      <div class="m-warn">预警：＜2条→检查自动回复是否正常</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">🛒</div>
+      <div class="m-label">日下单量</div>
+      <div class="m-val">每日监控</div>
+      <div class="m-warn">预警：连续3天为0→检查套餐是否下架</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">💰</div>
+      <div class="m-label">付费CPC</div>
+      <div class="m-val">目标≤8元</div>
+      <div class="m-warn">预警：＞8元→暂停投放并优化关键词</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">🚶</div>
+      <div class="m-label">下单→到店转化</div>
+      <div class="m-val">最核心漏斗</div>
+      <div class="m-warn">每周一重点复盘，这是当前最关键节点</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">⭐</div>
+      <div class="m-label">好评总数</div>
+      <div class="m-val">好评率≥95%</div>
+      <div class="m-warn">低于95%美团会降低搜索权重</div>
+    </div>
+    <div class="monitor-item">
+      <div class="m-icon">📊</div>
+      <div class="m-label">月到店总量</div>
+      <div class="m-val">每月复盘</div>
+      <div class="m-warn">对比目标值，偏差超20%须分析原因</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div style="font-weight:800;font-size:14px;margin-bottom:12px">📋 运营数据日报看板模板（每日18:00填写）</div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>日期</th><th>曝光量</th><th>点击量</th><th>CTR</th><th>咨询量</th><th>下单量</th><th>广告消耗(元)</th><th>到店人数</th><th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="color:var(--muted);font-size:12px">
+            <td>每日填写</td><td>—</td><td>—</td><td>≥1.2%</td><td>≥2条</td><td>—</td><td>按预算</td><td>—</td><td>异常标注</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 八、合规红线 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-red">COMPLIANCE</div>
+    <h2>八、合规运营红线 <em>— 绝对不能碰</em></h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <ul class="checklist">
+        <li class="cl-red"><div class="ck-icon">❌</div><div><b>禁用夸大宣传词</b><span>严禁「根治」「百分百」「最专业」等词汇，不虚构原价、不虚假优惠</span></div></li>
+        <li class="cl-red"><div class="ck-icon">❌</div><div><b>禁用网图/素材图</b><span>封面图必须使用门诊真实拍摄图，美团审核易被拒且影响信任度</span></div></li>
+        <li class="cl-red"><div class="ck-icon">❌</div><div><b>禁止隐形消费</b><span>所有套餐内容与实际服务一致，详情页明确标注包含/不包含项目</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="checklist">
+        <li class="cl-green"><div class="ck-icon">✅</div><div><b>资质全部备案</b><span>所有诊疗项目、医师资质、医疗机构资质均在美团平台备案并审核通过</span></div></li>
+        <li class="cl-green"><div class="ck-icon">✅</div><div><b>差评24小时内回复</b><span>先致歉再了解问题，私下联系用户解决，差评回复参考标准模板</span></div></li>
+        <li class="cl-green"><div class="ck-icon">✅</div><div><b>用户数据安全</b><span>妥善保管用户个人信息（联系方式/检查报告），不泄露不滥用</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 九、投入产出预估 ══ -->
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-tag tg-green">ROI ESTIMATE</div>
+    <h2>九、投入产出预估</h2>
+  </div>
+  <div class="grid3">
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">💸</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px">月度广告投入</div>
+      <div style="font-size:22px;font-weight:900;color:var(--orange)">1,500-3,000元</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">美团推广通日50-100元</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">🎁</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px">月度好评激励投入</div>
+      <div style="font-size:22px;font-weight:900;color:var(--purple)">500-1,000元</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">合规范围内赠品/福利</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">💰</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px">月度总投入</div>
+      <div style="font-size:22px;font-weight:900;color:var(--green)">2,000-4,000元</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">广告+激励合计</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div style="font-weight:800;font-size:14px;margin-bottom:16px">📈 月度增长预估（以40%中位增长）</div>
+    <table class="tbl">
+      <thead><tr><th>时间节点</th><th>月到店目标</th><th>核心里程碑</th><th>月收入预估（以688主力款为主）</th></tr></thead>
+      <tbody>
+        <tr><td>第1个月</td><td><strong>24人</strong></td><td>完成基础优化+套餐上架+免费流量布局</td><td>约1.6万元</td></tr>
+        <tr><td>第2个月</td><td><strong>26-30人</strong></td><td>积累20+好评，参与平台活动</td><td>约2万元</td></tr>
+        <tr><td>第3个月</td><td><strong>35-40人</strong></td><td>完善口碑，小预算付费投放启动</td><td>约2.7万元</td></tr>
+        <tr><td>第6个月</td><td><strong>50+人</strong></td><td>成为滨湖区胃肠镜美团核心门店</td><td>约3.5万元+</td></tr>
+        <tr><td>全年累计</td><td><strong>460人</strong></td><td>好评200条+，打造本地消化内镜标杆</td><td>约32万元+</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ENDING -->
+<div class="ending">
+  <div style="font-size:36px;margin-bottom:14px">🚀</div>
+  <h2>立即开始执行</h2>
+  <p>今天就做这3件事：上线¥99体验会员套餐、更新主图封面（换上会员权益图）、补齐资质信息。这三步完成，美团算法就能开始识别你的店铺，流量才会进来。</p>
+  <div class="action-btns">
+    <div class="action-btn" style="background:rgba(0,229,160,.1);border-color:rgba(0,229,160,.3);color:var(--green)">✅ 第1-3天：基础优化上架</div>
+    <div class="action-btn" style="background:rgba(124,110,245,.1);border-color:rgba(124,110,245,.3);color:#a78bfa">✅ 第4-7天：客服培训+咨询开通</div>
+    <div class="action-btn" style="background:rgba(245,166,35,.1);border-color:rgba(245,166,35,.3);color:var(--orange)">✅ 每月底：复盘+下月活动筹备</div>
+  </div>
+  <div style="margin-top:20px;font-size:12px;color:var(--muted)">整合自：嘉世消化·胃肠镜精查 美团线上运营提升方案（终版v2）· 2026年度月度活动日历</div>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>
